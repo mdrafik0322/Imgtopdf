@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter</title>
+    <link rel="icon" href="PDF-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image to PDF Converter</h1>
+            <p>Convert your images to PDF with advanced editing options</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-area" id="dropArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag & Drop your images here</h3>
+                    <p>or</p>
+                    <button class="browse-btn" id="browseBtn">Browse Files</button>
+                    <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                </div>
+            </div>
+
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <h2>Preview & Settings</h2>
+                <div class="preview-container" id="previewContainer"></div>
+                
+                <div class="settings-panel">
+                    <h3>PDF Settings</h3>
+                    <div class="setting-group">
+                        <label for="pageLayout">Page Layout:</label>
+                        <select id="pageLayout">
+                            <option value="single">Single Page per Image</option>
+                            <option value="spread">Page Spread (2 Images per Page)</option>
+                            <option value="grid">Grid Layout (4 Images per Page)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="borderWidth">Border Width (px):</label>
+                        <input type="range" id="borderWidth" min="0" max="20" value="2">
+                        <span id="borderWidthValue">2</span>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="borderColor">Border Color:</label>
+                        <input type="color" id="borderColor" value="#000000">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="pageFormat">Page Format:</label>
+                        <select id="pageFormat">
+                            <option value="a4">A4 (210 × 297 mm)</option>
+                            <option value="letter">Letter (8.5 × 11 in)</option>
+                            <option value="legal">Legal (8.5 × 14 in)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn secondary" id="resetBtn">Reset</button>
+                    <button class="btn primary" id="convertBtn">Convert to PDF</button>
+                </div>
+            </div>
+        </main>
+
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
